@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><title>Risad Like.site</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#f4f5fb;--card:#fff;--text:#161a2b;--mut:#6b7090;--acc:#6c4bff;--acc2:#ff4b91;--bd:#e3e5f2;--ok:#22a06b;--bad:#e5484d}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1020;--card:#181b32;--text:#eef0ff;--mut:#9aa0c8;--bd:#2a2e52}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 60px}.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;margin-bottom:14px}
+.hide{display:none!important}h1{margin:0 0 6px}p{color:var(--mut);margin:0 0 12px}h2{font-size:18px;margin:22px 0 10px}
+input{width:100%;padding:13px;margin:7px 0;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--text);font-size:16px;font-family:inherit}button{font-family:inherit;cursor:pointer}
+.btn{width:100%;padding:13px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-size:16px;font-weight:700;margin-top:6px}.btn:active{transform:scale(.97)}
+.btn.s{width:auto;padding:10px 16px;font-size:15px;margin:6px 6px 0 0}.btn.g{background:var(--ok)}.btn.r{background:var(--bad)}.btn.o{background:var(--bg);color:var(--text);border:1px solid var(--bd)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.out{background:none;border:1px solid var(--bd);color:var(--mut);padding:6px 12px;border-radius:10px}
+.brand{text-align:center;font-size:22px;font-weight:800;margin-bottom:12px;background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.offer{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border:0;text-align:center;animation:pop .6s both}.offer .big{font-size:38px;font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pk{background:var(--card);border:2px solid var(--bd);border-radius:16px;padding:16px 8px;text-align:center;color:var(--text);transition:.25s;animation:pop .5s both}
+.pk .p{font-size:26px;font-weight:800;color:var(--acc)}.pk.sel{border-color:var(--acc);transform:scale(1.04);box-shadow:0 0 0 4px rgba(108,75,255,.2)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.chip{padding:9px 14px;border-radius:99px;border:1px solid var(--bd);background:var(--bg);color:var(--text)}.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.num{border:2px dashed var(--acc);border-radius:12px;padding:12px;text-align:center;font-size:22px;font-weight:800;margin:8px 0}
+.msg{min-height:18px;font-size:14px;color:var(--bad)}.ok{color:var(--ok)}.sum{text-align:center;animation:pop .5s both}.n{font-size:36px;font-weight:800;color:var(--acc)}
+.big-li{padding:16px;margin:14px 0;border:1px solid var(--bd);border-left:5px solid var(--acc);border-radius:14px;background:var(--bg);font-size:17px;line-height:1.6;animation:pop .4s both}
+.uid{font-size:24px;font-weight:800;color:var(--acc)}.badge{font-size:13px;padding:3px 10px;border-radius:99px;border:1px solid var(--bd)}
+.li{border-top:1px solid var(--bd);padding:10px 0;font-size:14px}
+#toast{position:fixed;top:10px;left:12px;right:12px;max-width:520px;margin:0 auto;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;padding:14px 16px;border-radius:14px;z-index:20;font-size:17px;animation:slide .5s both;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}@keyframes slide{from{opacity:0;transform:translateY(-40px)}to{opacity:1;transform:none}}
+</style></head><body><div class="wrap">
+<div id="auth" class="card" style="margin-top:10vh;animation:pop .6s both"><h1>Risad Like.site</h1><p>স্বাগতম 👋 লগইন করুন বা নতুন অ্যাকাউন্ট খুলুন</p>
+ <input id="u" placeholder="ইউজারনেম (বা Gmail)" autocomplete="username"><input id="pw" type="password" placeholder="পাসওয়ার্ড (৬+ অক্ষর)" autocomplete="current-password">
+ <button class="btn" id="go">লগইন করুন</button><div class="msg" id="err"></div><button class="out" id="sw" style="width:100%;margin-top:8px">নতুন অ্যাকাউন্ট খুলুন</button></div>
+
+<div id="cus" class="hide"><div class="brand">Risad Like.site</div>
+ <div class="row" style="margin-bottom:12px"><b id="hi"></b><span><button class="out hide" id="toAdm">🛠 অ্যাডমিন</button> <button class="out lo">লগআউট</button></span></div>
+ <div class="card"><div class="row"><div><small style="color:var(--mut)">ব্যালেন্স</small><br><b id="bal" style="font-size:24px;color:var(--acc)">৳0</b></div><button class="btn s" id="addb">+ Add Money</button></div>
+  <div id="addp" class="hide"><div class="chips" id="meth"></div><p style="margin:6px 0">এই নাম্বারে <b>Send Money</b> করুন:</p><div class="num" id="numb"></div>
+   <input id="amt" type="number" placeholder="পাঠানো টাকা (৳)"><input id="snd" placeholder="যে নাম্বার থেকে পাঠিয়েছেন"><input id="trx" placeholder="ট্রানজেকশন আইডি (TrxID)">
+   <button class="btn" id="addok">অ্যাডমিনের কাছে পাঠান</button><div class="msg" id="addm"></div></div></div>
+ <div class="card offer"><small>⚡ ইনস্ট্যান্ট অফার</small><div class="big" id="instbig"></div><small>অনুমতি দিলেই সাথে সাথে UID তে চলে যাবে</small><button class="btn" id="inst" style="background:#fff;color:#6c4bff">এখনই নিন</button></div>
+ <div class="card"><b>আপনার UID</b><input id="uid" inputmode="numeric" placeholder="যে UID তে লাইক যাবে"><div class="msg" id="msg"></div></div>
+ <h2>প্যাকেজ বেছে নিন</h2><div class="grid" id="grid"></div><div id="sum" class="card sum hide" style="margin-top:14px"></div>
+ <h2>আমার অর্ডার</h2><div class="card" id="mine"><p>এখনো কোনো অর্ডার নেই</p></div></div>
+
+<div id="adm" class="hide"><div class="brand">🛠 অ্যাডমিন প্যানেল</div>
+ <div class="row" style="margin-bottom:8px"><button class="out" id="toCus">কাস্টমার ভিউ</button><button class="out lo">লগআউট</button></div>
+ <div class="chips" id="tabs"></div><div id="list"></div>
+ <div id="set" class="card hide"><b>দাম ও API সেটিংস</b><p style="margin:4px 0">পেমেন্ট নাম্বার</p><input id="sPay">
+  <p style="margin:4px 0">৳ অফার: টাকা · লাইক</p><div class="row"><input id="sIp" type="number"><input id="sIl" type="number"></div>
+  <p style="margin:4px 0">প্যাকেজ: দিন · টাকা · লাইক</p><div id="sRows"></div><button class="btn o s" id="sAdd">+ প্যাকেজ</button>
+  <p style="margin:10px 0 0">Like API URL</p><input id="sUrl" placeholder="https://..."><p style="margin:0">API Key (খালি রাখলে আগেরটাই থাকবে)</p><input id="sKey" type="password">
+  <button class="btn" id="sSave">সেভ করুন</button><div class="msg ok" id="sMsg"></div></div></div>
+</div>
+<div id="toast" class="hide"></div>
+<div id="modal" class="hide"><div class="card sum" style="max-width:340px;width:100%"><div id="mtxt" style="margin-bottom:12px"></div><div class="row"><button class="btn o" id="mno">না</button><button class="btn" id="myes" style="margin:0">হ্যাঁ, নিন</button></div></div></div>
+
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let token=localStorage.t||"",role="",name="",cfg={packages:[],instant:{}},mode="login",method="bKash",selIdx=-1,tab="deposit",lastId=null,timer=null;
+async function api(url,body,m){const r=await fetch(url,{method:m||(body?"POST":"GET"),headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:body?JSON.stringify(body):undefined});
+  const d=await r.json().catch(()=>({}));if(r.status===401&&token)logout();if(!r.ok)throw new Error(d.e||"সমস্যা হয়েছে");return d}
+const logout=()=>{localStorage.removeItem("t");token="";clearInterval(timer);location.reload()};
+document.querySelectorAll(".lo").forEach(b=>b.onclick=logout);
+
+// লগইন
+$("sw").onclick=()=>{mode=mode==="reg"?"login":"reg";$("go").textContent=mode==="reg"?"অ্যাকাউন্ট খুলুন":"লগইন করুন";$("sw").textContent=mode==="reg"?"আগে থেকে অ্যাকাউন্ট আছে? লগইন":"নতুন অ্যাকাউন্ট খুলুন"};
+$("go").onclick=async()=>{try{const d=await api(mode==="reg"?"/api/register":"/api/login",{username:$("u").value,password:$("pw").value});
+  token=d.token;localStorage.t=token;role=d.role;name=d.name;start()}catch(e){$("err").textContent=e.message}};
+async function start(){
+  $("auth").classList.add("hide");cfg=await api("/api/config");
+  try{const p=JSON.parse(atob(token.split(".")[1]));role=p.role;name=p.name}catch{}
+  $("hi").textContent="হ্যালো, "+name;
+  if(role==="admin"){$("toAdm").classList.remove("hide");showAdmin()}else showCus();
+}
+function showCus(){$("adm").classList.add("hide");$("cus").classList.remove("hide");clearInterval(timer);drawCfg();me()}
+function drawCfg(){
+  $("numb").textContent=cfg.pay_number;$("instbig").textContent=`৳${cfg.instant.price} → ${cfg.instant.likes} লাইক`;
+  $("grid").innerHTML=cfg.packages.map((k,i)=>`<button class="pk" data-i="${i}" style="animation-delay:${i*.08}s"><small>${k.days} DAY’S</small><div class="p">৳${k.price}</div><div>${k.likes} লাইক</div></button>`).join("");
+  document.querySelectorAll(".pk").forEach(b=>b.onclick=()=>{document.querySelectorAll(".pk").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");selIdx=+b.dataset.i;const k=cfg.packages[selIdx];
+    const s=$("sum");s.classList.remove("hide");s.style.animation="none";void s.offsetWidth;s.style.animation="";
+    s.innerHTML=`<div class="n">${k.likes}</div><div>লাইক · ${k.days} দিন · ৳${k.price}</div><p style="margin:6px 0">প্রতিদিন সকাল ৪টায় ~${Math.round(k.likes/k.days)} লাইক যাবে</p><button class="btn" id="ord">অর্ডার করুন</button>`;
+    $("ord").onclick=()=>order("order")})}
+async function me(){const d=await api("/api/me");$("bal").textContent="৳"+d.balance;
+  if(d.orders.length)$("mine").innerHTML=d.orders.map(o=>{const t=o.status==="done"?"✓ সম্পন্ন":o.status==="active"?`✓ অ্যাপ্রুভড · বাকি ${o.days_left} দিন`:o.status==="rejected"?"✗ বাতিল (টাকা ফেরত)":"⏳ অ্যাডমিন দেখছেন";
+    return `<div class="li"><b>${esc(o.name)}</b> · ৳${o.price}<br><small>UID ${esc(o.uid)} · ${t}</small></div>`}).join("")}
+["bKash","Nagad"].forEach((m,i)=>{const c=document.createElement("button");c.className="chip"+(i?"":" on");c.textContent=m;c.onclick=()=>{method=m;document.querySelectorAll("#meth .chip").forEach(x=>x.classList.remove("on"));c.classList.add("on")};$("meth").appendChild(c)});
+$("addb").onclick=()=>$("addp").classList.toggle("hide");
+$("addok").onclick=async()=>{const m=$("addm");m.className="msg";try{await api("/api/deposit",{amount:$("amt").value,method,sender:$("snd").value,trx:$("trx").value});
+  m.className="msg ok";m.textContent="✓ অ্যাডমিনের কাছে মেসেজ গেছে। অ্যাপ্রুভ হলে ব্যালেন্সে যোগ হবে";["amt","snd","trx"].forEach(i=>$(i).value="")}catch(e){m.textContent=e.message}};
+function ask(t,yes){$("mtxt").textContent=t;$("modal").classList.remove("hide");$("mno").onclick=()=>$("modal").classList.add("hide");$("myes").onclick=()=>{$("modal").classList.add("hide");yes()}}
+function uidOk(){const u=$("uid").value.trim();if(!/^\d{4,20}$/.test(u)){$("msg").textContent="আগে সঠিক UID দিন";$("uid").focus();return null}$("msg").textContent="";return u}
+async function order(kind){const u=uidOk();if(!u)return;
+  const go=async()=>{try{const d=await api("/api/order",{kind,index:selIdx,uid:u});me();
+    const s=$("sum");s.classList.remove("hide");s.style.animation="none";void s.offsetWidth;s.style.animation="";
+    s.innerHTML=kind==="instant"?`<h3>লাইক পাঠানো হচ্ছে 🚀</h3><div>UID ${esc(u)} তে ${cfg.instant.likes} লাইক</div>`:`<h3>অর্ডার সফল হয়েছে 🎉</h3><div>কাল সকাল ৪টা থেকে UID ${esc(u)} এ লাইক পাবেন</div>`;
+    s.scrollIntoView({behavior:"smooth",block:"center"})}catch(e){$("msg").textContent=e.message;if(/ব্যালেন্স/.test(e.message))$("addp").classList.remove("hide")}};
+  kind==="instant"?ask(`UID ${u} তে ${cfg.instant.likes} টি লাইক পাঠাতে চান? ব্যালেন্স থেকে ৳${cfg.instant.price} কাটা হবে।`,go):go()}
+$("inst").onclick=()=>order("instant");
+
+// অ্যাডমিন
+[["deposit","💰 ডিপোজিট রিকুয়েস্ট"],["order","🎯 লাইক অর্ডার"],["set","⚙ সেটিংস"]].forEach(([k,t],i)=>{const c=document.createElement("button");c.className="chip"+(i?"":" on");c.textContent=t;
+  c.onclick=()=>{tab=k;lastId=null;document.querySelectorAll("#tabs .chip").forEach(x=>x.classList.remove("on"));c.classList.add("on");$("set").classList.toggle("hide",k!=="set");$("list").classList.toggle("hide",k==="set");k==="set"?loadSet():load()};$("tabs").appendChild(c)});
+$("toAdm").onclick=showAdmin;$("toCus").onclick=showCus;
+function showAdmin(){$("cus").classList.add("hide");$("adm").classList.remove("hide");load();clearInterval(timer);timer=setInterval(()=>tab!=="set"&&load(),5000)}
+function beep(){try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.value=.15;o.start();o.stop(a.currentTime+.3)}catch{}}
+async function load(){const rows=await api("/api/admin/requests?type="+tab);
+  if(lastId!==null&&rows.length&&rows[0].id>lastId){const r=rows[0];const t=$("toast");t.innerHTML=`🔔 <b>নতুন মেসেজ</b><br>${esc(r.kind==="deposit"?`৳${r.amount} · ${r.method} · TrxID ${r.trx}`:`${r.name} · ৳${r.price} · UID ${r.uid}`)}`;t.classList.remove("hide");beep();navigator.vibrate&&navigator.vibrate(200);setTimeout(()=>t.classList.add("hide"),7000)}
+  lastId=rows.length?rows[0].id:0;
+  $("list").innerHTML=rows.length?rows.map(r=>{const dep=r.kind==="deposit",pend=r.status==="pending"||(r.kind==="instant"&&r.status!=="done"&&r.status!=="rejected");
+    return `<div class="big-li"><b>${dep?`💰 ৳${r.amount} · ${esc(r.method)}`:`🎯 ${esc(r.name)} · ৳${r.price} · ${r.likes} লাইক`}</b>
+    ${dep?`<div>সেন্ডার: ${esc(r.sender)} · TrxID: <b>${esc(r.trx)}</b></div>`:`<div class="uid">UID: ${esc(r.uid)}</div>${r.days?`<div>${r.days} দিন · বাকি ${r.days_left}</div>`:""}`}
+    <div style="color:var(--mut);font-size:15px">ইউজার: ${esc(r.username)}${r.note?` · ⚠ ${esc(r.note)}`:""}</div>
+    ${dep?"":`<button class="btn s o" data-c="${esc(r.uid)}">📋 UID কপি</button>`}
+    ${pend?`<button class="btn s g" data-a="approve" data-i="${r.id}">অ্যাপ্রুভ</button><button class="btn s r" data-a="reject" data-i="${r.id}">বাতিল</button>`:`<span class="badge">${esc(r.status)}</span>`}</div>`}).join(""):"<p>কোনো মেসেজ নেই</p>";
+  document.querySelectorAll("[data-c]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.c)}catch{}b.textContent="✓ কপি হয়েছে"});
+  document.querySelectorAll("[data-a]").forEach(b=>b.onclick=async()=>{try{await api(`/api/admin/requests/${b.dataset.i}/${b.dataset.a}`,{});load()}catch(e){alert(e.message)}})}
+const row=k=>`<div class="row pr"><input type="number" value="${+k.days}"><input type="number" value="${+k.price}"><input type="number" value="${+k.likes}"><button class="out" onclick="this.parentNode.remove()">✕</button></div>`;
+async function loadSet(){const c=await api("/api/admin/settings");$("sPay").value=c.pay_number;$("sIp").value=c.instant.price;$("sIl").value=c.instant.likes;$("sUrl").value=c.api_url;$("sKey").value="";$("sKey").placeholder=c.api_key?"সেভ করা আছে":"API Key";$("sRows").innerHTML=c.packages.map(row).join("")}
+$("sAdd").onclick=()=>$("sRows").insertAdjacentHTML("beforeend",row({days:1,price:10,likes:100}));
+$("sSave").onclick=async()=>{try{await api("/api/admin/settings",{pay_number:$("sPay").value,instant:{price:$("sIp").value,likes:$("sIl").value},api_url:$("sUrl").value,api_key:$("sKey").value,
+  packages:[...document.querySelectorAll("#sRows .pr")].map(r=>{const v=[...r.querySelectorAll("input")].map(i=>i.value);return{days:v[0],price:v[1],likes:v[2]}})},"PUT");
+  $("sMsg").textContent="✓ সেভ হয়েছে";cfg=await api("/api/config")}catch(e){$("sMsg").textContent=e.message}};
+if(token)start().catch(()=>logout());
+</script></body></html>
